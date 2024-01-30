@@ -102646,6 +102646,7 @@ function saveCache() {
                     accessKey: core.getState(state_1.State.AccessKey),
                     secretKey: core.getState(state_1.State.SecretKey),
                     sessionToken: core.getState(state_1.State.SessionToken),
+                    region: core.getState(state_1.State.Region),
                 });
                 const compressionMethod = yield utils.getCompressionMethod();
                 const cachePaths = yield utils.resolvePaths(paths);
@@ -102705,6 +102706,7 @@ var State;
     State["AccessKey"] = "access-key";
     State["SecretKey"] = "secret-key";
     State["SessionToken"] = "session-token";
+    State["Region"] = "region";
 })(State || (exports.State = State = {}));
 
 
@@ -102769,7 +102771,7 @@ function getInput(key, envKey) {
     return result;
 }
 exports.getInput = getInput;
-function newMinio({ accessKey, secretKey, sessionToken, } = {}) {
+function newMinio({ accessKey, secretKey, sessionToken, region, } = {}) {
     return new minio.Client({
         endPoint: core.getInput("endpoint"),
         port: getInputAsInt("port"),
@@ -102777,7 +102779,7 @@ function newMinio({ accessKey, secretKey, sessionToken, } = {}) {
         accessKey: accessKey !== null && accessKey !== void 0 ? accessKey : getInput("accessKey", "AWS_ACCESS_KEY_ID"),
         secretKey: secretKey !== null && secretKey !== void 0 ? secretKey : getInput("secretKey", "AWS_SECRET_ACCESS_KEY"),
         sessionToken: sessionToken !== null && sessionToken !== void 0 ? sessionToken : getInput("sessionToken", "AWS_SESSION_TOKEN"),
-        region: getInput("region", "AWS_REGION"),
+        region: region !== null && region !== void 0 ? region : getInput("region", "AWS_REGION"),
     });
 }
 exports.newMinio = newMinio;
