@@ -102748,7 +102748,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.isExactKeyMatch = exports.saveMatchedKey = exports.listObjects = exports.findObject = exports.setCacheSizeOutput = exports.setCacheHitOutput = exports.formatSize = exports.getInputAsInt = exports.getInputAsArray = exports.getInputAsBoolean = exports.newMinio = exports.isGhes = void 0;
+exports.isExactKeyMatch = exports.saveMatchedKey = exports.listObjects = exports.findObject = exports.setCacheSizeOutput = exports.setCacheHitOutput = exports.formatSize = exports.getInputAsInt = exports.getInputAsArray = exports.getInputAsBoolean = exports.newMinio = exports.getInput = exports.isGhes = void 0;
 const utils = __importStar(__nccwpck_require__(1518));
 const core = __importStar(__nccwpck_require__(2186));
 const minio = __importStar(__nccwpck_require__(8308));
@@ -102758,15 +102758,26 @@ function isGhes() {
     return ghUrl.hostname.toUpperCase() !== "GITHUB.COM";
 }
 exports.isGhes = isGhes;
+function getInput(key, envKey) {
+    let result;
+    if (envKey) {
+        result = process.env[envKey];
+    }
+    if (result === undefined) {
+        result = core.getInput(key);
+    }
+    return result;
+}
+exports.getInput = getInput;
 function newMinio({ accessKey, secretKey, sessionToken, } = {}) {
     return new minio.Client({
         endPoint: core.getInput("endpoint"),
         port: getInputAsInt("port"),
         useSSL: !getInputAsBoolean("insecure"),
-        accessKey: accessKey !== null && accessKey !== void 0 ? accessKey : core.getInput("accessKey"),
-        secretKey: secretKey !== null && secretKey !== void 0 ? secretKey : core.getInput("secretKey"),
-        sessionToken: sessionToken !== null && sessionToken !== void 0 ? sessionToken : core.getInput("sessionToken"),
-        region: core.getInput("region"),
+        accessKey: accessKey !== null && accessKey !== void 0 ? accessKey : getInput("accessKey", "AWS_ACCESS_KEY_ID"),
+        secretKey: secretKey !== null && secretKey !== void 0 ? secretKey : getInput("secretKey", "AWS_SECRET_ACCESS_KEY"),
+        sessionToken: sessionToken !== null && sessionToken !== void 0 ? sessionToken : getInput("sessionToken", "AWS_SESSION_TOKEN"),
+        region: getInput("region", "AWS_REGION"),
     });
 }
 exports.newMinio = newMinio;
