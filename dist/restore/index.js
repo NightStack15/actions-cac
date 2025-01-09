@@ -102935,7 +102935,6 @@ function saveCache(standalone) {
                 core.info("Cache saved to s3 successfully");
             }
             catch (e) {
-                core.info("Save s3 cache failed: " + e.message);
                 if (useFallback) {
                     if (isGhes()) {
                         core.warning("Cache fallback is not supported on Github Enterpise.");
@@ -102948,6 +102947,7 @@ function saveCache(standalone) {
                 }
                 else {
                     core.debug("skipped fallback cache");
+                    core.warning("Save s3 cache failed: " + e.message);
                 }
             }
         }
